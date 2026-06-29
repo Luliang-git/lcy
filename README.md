@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="assets/generated/lecai-ai-wordmark.png" alt="LeCai AI product logo" width="560" />
-</p>
-
 <h1 align="center">LeCai AI · 政府采购协同智能体</h1>
 
 <p align="center">
