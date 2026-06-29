@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>政采云 vs 乐采云 — 品牌对比</title>
+<style>
+  :root {
+    --bg: #f5f7fa;
+    --card-bg: #ffffff;
+    --text: #1a1a2e;
+    --sub: #555;
+    --blue: #2563eb;
+    --green: #059669;
+    --orange: #ea580c;
+    --border: #e5e7eb;
+    --tag-bg: #eff6ff;
+    --tag-text: #1d4ed8;
+    --tag-bg2: #ecfdf5;
+    --tag-text2: #065f46;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    padding: 40px 20px;
+  }
+  .container { max-width: 1000px; margin: 0 auto; }
+
+  /* 页头 */
+  .header {
+    text-align: center;
+    margin-bottom: 48px;
+  }
+  .header h1 {
+    font-size: 2.4rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    margin-bottom: 8px;
+  }
+  .header .subtitle {
+    font-size: 1.05rem;
+    color: var(--sub);
+  }
+
+  /* 双卡片 */
+  .card-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin-bottom: 40px;
+  }
+  @media (max-width: 700px) {
+    .card-row { grid-template-columns: 1fr; }
+  }
+  .card {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 32px 28px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
+    border: 1px solid var(--border);
+  }
+  .card.zcy  { border-top: 4px solid var(--blue); }
+  .card.lecai { border-top: 4px solid var(--green); }
+  .card .icon {
+    font-size: 2rem;
+    margin-bottom: 12px;
+  }
+  .card h2 {
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .card .role {
+    font-size: 0.9rem;
+    color: var(--sub);
+    margin-bottom: 16px;
+  }
+  .card .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 16px;
+  }
+  .tag {
+    font-size: 0.82rem;
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-weight: 500;
+  }
+  .card.zcy  .tag { background: var(--tag-bg);  color: var(--tag-text); }
+  .card.lecai .tag { background: var(--tag-bg2); color: var(--tag-text2); }
+  .card ul {
+    list-style: none;
+    padding: 0;
+  }
+  .card li {
+    padding: 8px 0;
+    border-bottom: 1px dashed var(--border);
+    font-size: 0.95rem;
+  }
+  .card li:last-child { border-bottom: none; }
+  .card li strong { margin-right: 6px; }
+
+  /* 对比表格 */
+  .table-section {
+    background: var(--card-bg);
+    border-radius: 16px;
+    padding: 32px 28px;
+    box-shadow: 0 1px 3px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.04);
+    border: 1px solid var(--border);
+    margin-bottom: 40px;
+  }
+  .table-section h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 20px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.93rem;
+  }
+  thead th {
+    text-align: left;
+    padding: 12px 16px;
+    background: #f9fafb;
+    font-weight: 700;
+    border-bottom: 2px solid var(--border);
+  }
+  tbody td {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--border);
+    vertical-align: top;
+  }
+  tbody tr:last-child td { border-bottom: none; }
+  tbody td:first-child {
+    font-weight: 600;
+    white-space: nowrap;
+    color: #374151;
+  }
+  .badge {
+    display: inline-block;
+    font-size: 0.78rem;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+  }
+  .badge.gov { background: #dbeafe; color: #1e40af; }
+  .badge.ent { background: #d1fae5; color: #065f46; }
+
+  /* 底部总结 */
+  .summary {
+    background: linear-gradient(135deg, #f0f9ff 0%, #ecfdf5 100%);
+    border-radius: 16px;
+    padding: 36px 32px;
+    border: 1px solid var(--border);
+    text-align: center;
+  }
+  .summary h2 {
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 16px;
+  }
+  .summary .cols {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    gap: 16px;
+    align-items: center;
+    margin-top: 12px;
+  }
+  @media (max-width: 600px) {
+    .summary .cols { grid-template-columns: 1fr; }
+  }
+  .summary .col {
+    padding: 16px;
+  }
+  .summary .col h3 {
+    font-size: 1.1rem;
+    margin-bottom: 6px;
+  }
+  .summary .col p {
+    font-size: 0.9rem;
+    color: var(--sub);
+  }
+  .summary .vs {
+    font-size: 2rem;
+    font-weight: 900;
+    color: #9ca3af;
+  }
+  .footer {
+    text-align: center;
+    margin-top: 36px;
+    font-size: 0.82rem;
+    color: #9ca3af;
+  }
+</style>
+</head>
+<body>
+
+<div class="container">
+
+  <!-- 页头 -->
+  <div class="header">
+    <h1>政采云 vs 乐采云</h1>
+    <p class="subtitle">同一技术底座，两个服务方向 — 一图看懂品牌区别</p>
+  </div>
+
+  <!-- 双卡片 -->
+  <div class="card-row">
+
+    <!-- 政采云 -->
+    <div class="card zcy">
+      <div class="icon">🏛️</div>
+      <h2>政采云</h2>
+      <p class="role">政府采购 · 电子卖场平台</p>
+      <div class="tags">
+        <span class="tag">合规驱动</span>
+        <span class="tag">法定流程</span>
+        <span class="tag">审计留痕</span>
+      </div>
+      <ul>
+        <li><strong>服务对象</strong>政府机关、事业单位、团体组织</li>
+        <li><strong>制度框架</strong>《政府采购法》及其实施条例</li>
+        <li><strong>核心诉求</strong>合规性、公平公正、预算执行</li>
+        <li><strong>采购方式</strong>公开招标、邀请招标、竞争性谈判、询价、单一来源、电子卖场直购</li>
+        <li><strong>监管重点</strong>流程合规、信息公开、审计追溯</li>
+      </ul>
+    </div>
+
+    <!-- 乐采云 -->
+    <div class="card lecai">
+      <div class="icon">🏢</div>
+      <h2>乐采云</h2>
+      <p class="role">企业采购 · 电子卖场平台</p>
+      <div class="tags">
+        <span class="tag">效率驱动</span>
+        <span class="tag">灵活适配</span>
+        <span class="tag">降本增效</span>
+      </div>
+      <ul>
+        <li><strong>服务对象</strong>企业、非政府组织</li>
+        <li><strong>制度框架</strong>企业自主采购管理制度</li>
+        <li><strong>核心诉求</strong>降本增效、供应链管理、采购效率</li>
+        <li><strong>采购方式</strong>直购、竞价/反拍、询比价、电子招标、协议供货</li>
+        <li><strong>监管重点</strong>成本控制、供应商绩效、数据驱动决策</li>
+      </ul>
+    </div>
+
+  </div>
+
+  <!-- 逐项对比表格 -->
+  <div class="table-section">
+    <h2>📊 维度逐一对比</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>维度</th>
+          <th><span class="badge gov">政采云</span></th>
+          <th><span class="badge ent">乐采云</span></th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>服务对象</td>
+          <td>政府机关、事业单位、团体组织</td>
+          <td>企业、非政府组织</td>
+        </tr>
+        <tr>
+          <td>业务场景</td>
+          <td>政府采购电子卖场</td>
+          <td>企业 / 项目采购电子卖场</td>
+        </tr>
+        <tr>
+          <td>制度框架</td>
+          <td>《政府采购法》《政府采购法实施条例》等法规</td>
+          <td>企业采购管理制度，相对灵活</td>
+        </tr>
+        <tr>
+          <td>采购方式</td>
+          <td>公开招标、邀请招标、竞争性谈判、询价、单一来源、电子卖场直购</td>
+          <td>直购、竞价/反拍、询比价、电子招标、协议供货</td>
+        </tr>
+        <tr>
+          <td>核心诉求</td>
+          <td>合规性、公平公正、预算执行、审计留痕</td>
+          <td>降本增效、供应链管理、采购效率</td>
+        </tr>
+        <tr>
+          <td>流程特点</td>
+          <td>严格法定，多级审批，全程留痕</td>
+          <td>自主配置，灵活审批，兼顾效率</td>
+        </tr>
+        <tr>
+          <td>商品管理</td>
+          <td>政府集中采购目录管理，标准化类目</td>
+          <td>企业自定义类目，支持 SPU/SKU 分层</td>
+        </tr>
+        <tr>
+          <td>供应商管理</td>
+          <td>入库审核、资质公示、诚信记录</td>
+          <td>入驻审核、分级管理、绩效考核</td>
+        </tr>
+        <tr>
+          <td>预算管控</td>
+          <td>对接财政预算系统，严格额度控制</td>
+          <td>对接企业预算，按部门/角色设限</td>
+        </tr>
+        <tr>
+          <td>数据分析</td>
+          <td>采购统计、预算执行率、合规报表</td>
+          <td>支出分析、效率指标、供应商看板</td>
+        </tr>
+        <tr>
+          <td>技术底座</td>
+          <td colspan="2" style="text-align:center;color:#6b7280;">共用同一底层技术平台</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <!-- 底部总结 -->
+  <div class="summary">
+    <h2>💡 一句话总结</h2>
+    <div class="cols">
+      <div class="col">
+        <h3>🏛️ 政采云</h3>
+        <p>面向<strong>政府端</strong><br>强合规 · 重流程 · 法定采购方式驱动</p>
+      </div>
+      <div class="vs">VS</div>
+      <div class="col">
+        <h3>🏢 乐采云</h3>
+        <p>面向<strong>企业端</strong><br>重效率 · 灵活适配 · 商业采购逻辑驱动</p>
+      </div>
+    </div>
+    <p style="margin-top:16px;font-size:0.88rem;color:#6b7280;">
+      两个平台共享底层技术能力，在业务规则、审批流程、监管要求上各有侧重。
+    </p>
+  </div>
+
+  <div class="footer">
+    乐采 AI · 采购协同智能体 &nbsp;|&nbsp; 数据更新于 2025 年 6 月
+  </div>
+
+</div>
+
+</body>
+</html>

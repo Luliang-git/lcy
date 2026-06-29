@@ -1,0 +1,59 @@
+appId: com.lecai.ai.desktop
+productName: 乐采AI智能体
+
+directories:
+  output: dist
+
+files:
+  - out/**/*
+  - package.json
+
+extraResources:
+  - from: build/icon.png
+    to: icon.png
+  - from: build/backend
+    to: backend
+  - from: ../templates
+    to: runtime-defaults/templates
+  - from: ../skills
+    to: runtime-defaults/skills
+  - from: ../assets
+    to: runtime-defaults/assets
+  - from: ../model_config.example.json
+    to: runtime-defaults/model_config.example.json
+  - from: ../mcp_config.example.json
+    to: runtime-defaults/mcp_config.example.json
+  - from: ../.env.example
+    to: runtime-defaults/.env.example
+  - from: ../desktop-pet
+    to: desktop-pet
+    filter:
+      - renderer.html
+      - renderer.css
+      - renderer.js
+      - preload.js
+      - event-mapper.js
+      - idle-scenes.js
+      - runtime-urls.js
+
+asar: true
+
+mac:
+  target:
+    - dmg
+    - zip
+  category: public.app-category.productivity
+  icon: build/icon.png
+  artifactName: lecai-ai-agent-${version}-mac-${arch}.${ext}
+
+# win/linux targets can be added when needed:
+# win:
+#   target: nsis
+#   icon: build/icon.png
+# linux:
+#   target: AppImage
+#   icon: build/icon.png
+#   category: Utility
+
+# macOS release bundles the Python backend under Resources/backend and copies
+# runtime defaults into the user's app data directory on first launch.
